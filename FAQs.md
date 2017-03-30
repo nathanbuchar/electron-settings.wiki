@@ -1,4 +1,4 @@
-[Electron Settings] » [Wiki Home] » **FAQs**
+[Wiki Home] » **FAQs**
 
 
 <hr/>
@@ -148,6 +148,5 @@ You sure can!
 
 
 
-[Electron Settings]: ../
 [Wiki Home]: ../wiki
 [Back to Top]: #contents
