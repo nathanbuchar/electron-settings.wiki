@@ -4,7 +4,8 @@
 <hr/>
 
 
-## Contents
+Contents
+========
 
 * [What is a "key path"?](#what-is-a-key-path)
 * [Where is the settings file saved?](#where-is-the-settings-file-saved)
@@ -50,6 +51,8 @@ settings.get('foo.bar');
 
 With this functionality, you do not just have to set top-level keys like you would with LocalStorage, you can deeply nest properties like you would with any other object in JavaScript.
 
+<hr/>
+
 [Back to Top]
 
 
@@ -80,6 +83,8 @@ At this time, you neither change the name nor the location of the settings file 
 
 If you wish, you may change your app's default user data directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method, but this is **not recommended**, as it will likely cause unintended consequences.
 
+<hr/>
+
 [Back to Top]
 
 
@@ -91,8 +96,8 @@ If you wish, you may change your app's default user data directory by calling El
 
 You may set a key path to any of the following data types supported by JSON:
 
-* `object`
-* `array`
+* `Object`
+* `Array`
 * `string`
 * `number`
 * `boolean`
@@ -100,32 +105,11 @@ You may set a key path to any of the following data types supported by JSON:
 
 The following data types are **not** supported:
 
-* Regular expressions
-    
-    They will be converted into empty objects.
+* `RegExp`
+* `Date`
+* `Function`
 
-    ```js
-    JSON.stringify({ foo: /^bar$/ });
-    // => { "foo": {} }
-    ```
-
-* Dates
-
-    They will be converted into strings.
-
-    ```js
-    JSON.stringify({ foo: new Date() });
-    // => { "foo": "2017-03-30T21:49:03.250Z" }
-    ```
-
-* Functions
-
-    Keys with functions as values will be discarded.
-
-    ```js
-    JSON.stringify({ foo: function bar() {} });
-    // => {}
-    ```
+<hr/>
 
 [Back to Top]
 
@@ -138,6 +122,8 @@ The following data types are **not** supported:
 
 No, but it's generally best practice to wait to run your application logic once the app is ready.
 
+<hr/>
+
 [Back to Top]
 
 
@@ -148,6 +134,8 @@ No, but it's generally best practice to wait to run your application logic once 
 ### Can I use electron-settings in both the main and renderer processes?
 
 You sure can!
+
+<hr/>
 
 [Back to Top]
 
