@@ -1,7 +1,7 @@
 [Electron Settings] » [Wiki Home] » **API Docs**
 
 
-***
+<hr/>
 
 
 Methods
@@ -18,386 +18,436 @@ Methods
 * [`file()`][method_file]
 
 
+<hr/>
+<br/>
+
+
+## has()
+
+**`settings.has(keyPath):boolean`**
+
+Returns a boolean indicating whether the settings object contains the given key path.
+
+<hr/>
+
+**Parameters**
+
+* **`keyPath`** *String*
+
+<hr/>
+
+**Examples**
+
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
+
+Checks if the settings contains the key path `"foo.bar"`.
+```js
+settings.has('foo.bar');
+// => true
+```
+
+Checks if the settings contains the key path `"qux"`.
+```js
+settings.has('qux');
+// => false
+```
+
+<hr/>
+
+[Back to Top]
+
+
+<br/>
+<br/>
+
+
+## get()
+
+**`settings.get(keyPath[, defaultValue]):any`**
+
+Returns the value at the given key path, or sets the value at that key path to the default value, if provided, if the key does not exist. See also: [`getAll()`][method_get-all].
 
 ***
 
+**Parameters**
 
+* **`keyPath`** *String*
+* **`defaultValue`** *Any* - The value to apply if the setting does not already exist.
 
-* ## has()
+***
 
-    **`settings.has(keyPath):boolean`**
+**Examples**
 
-    Returns a boolean indicating whether the settings object contains the given key path.
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
 
-    ***
+Gets the value at `"foo"`.
+```js
+settings.get('foo');
+// => { "bar": "baz" }
+```
 
-    **Parameters**
+Gets the value at `"foo.bar"`.
+```js
+settings.get('foo.bar');
+// => "baz"
+```
 
-    * **`keyPath`** *String*
+Gets the value at `"qux"`.
+```js
+settings.get('qux');
+// => undefined
+```
 
-    ***
+Gets the value at `"qux"`, with a default fallback.
+```js
+settings.get('qux', 'aqpw');
+// => "aqpw"
+```
 
-    **Examples**
+<hr/>
 
-    Given:
-    ```json
-    {
-      "foo": {
-        "bar": "baz"
-      }
-    }
-    ```
+[Back to Top]
 
-    Checks if the settings contains the key path `"foo.bar"`.
-    ```js
-    settings.has('foo.bar');
-    // => true
-    ```
+<br/>
+<br/>
 
-    Checks if the settings contains the key path `"qux"`.
-    ```js
-    settings.has('qux');
-    // => false
-    ```
 
-    [Back to Top]
+## getAll()
 
+**`settings.getAll():Object`**
 
-* ## get()
+Returns all settings. See also: [`get()`][method_get].
 
-    **`settings.get(keyPath[, defaultValue]):any`**
+***
 
-    Returns the value at the given key path, or sets the value at that key path to the default value, if provided, if the key does not exist. See also: [`getAll()`][method_get-all].
+**Examples**
 
-    ***
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
 
-    **Parameters**
+Gets all settings.
+```js
+settings.getAll();
+// => { "foo": { "bar": "baz" } }
+```
 
-    * **`keyPath`** *String*
-    * **`defaultValue`** *Any* - The value to apply if the setting does not already exist.
+<hr/>
 
-    ***
+[Back to Top]
 
-    **Examples**
 
-    Given:
-    ```json
-    {
-      "foo": {
-        "bar": "baz"
-      }
-    }
-    ```
+<br/>
+<br/>
 
-    Gets the value at `"foo"`.
-    ```js
-    settings.get('foo');
-    // => { "bar": "baz" }
-    ```
 
-    Gets the value at `"foo.bar"`.
-    ```js
-    settings.get('foo.bar');
-    // => "baz"
-    ```
+## set()
 
-    Gets the value at `"qux"`.
-    ```js
-    settings.get('qux');
-    // => undefined
-    ```
+**`settings.set(keyPath, value[, options])`**
 
-    Gets the value at `"qux"`, with a default fallback.
-    ```js
-    settings.get('qux', 'aqpw');
-    // => "aqpw"
-    ```
+Sets the value at the given key path. See also: [`setAll()`][method_set-all].
 
-    [Back to Top]
+***
 
+**Parameters**
 
-* ## getAll()
+* **`keyPath`** *String* - The path to the key whose value we wish to set. This key need not already exist.
+* **`value`** *Any* - The value to set the key at the chosen key path to. This must be a data type supported by JSON: an object, array, string, number, boolean, or `null`.
+* **`options`** *Object* (optional)
+  * `prettify` *Boolean* (optional) - Prettify the JSON output. Defaults to `false`.
 
-    **`settings.getAll():Object`**
+***
 
-    Returns all settings. See also: [`get()`][method_get].
+**Examples**
 
-    ***
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
 
-    **Examples**
+Changing the value at the key path `"foo.bar"` from `"baz"` to `"qux"`.
+```js
+settings.set('foo.bar', 'qux');
 
-    Given:
-    ```json
-    {
-      "foo": {
-        "bar": "baz"
-      }
-    }
-    ```
+settings.get('foo.bar');
+// => "qux"
+```
 
-    Gets all settings.
-    ```js
-    settings.getAll();
-    // => { "foo": { "bar": "baz" } }
-    ```
+Setting the value at the key path `"new.key"`.
+```js
+settings.set('new', 'hotness');
 
-    [Back to Top]
+settings.get('new');
+// => "hotness"
+```
 
+<hr/>
 
-* ## set()
+[Back to Top]
 
-    **`settings.set(keyPath, value[, options])`**
 
-    Sets the value at the given key path. See also: [`setAll()`][method_set-all].
+<br/>
+<br/>
 
-    ***
 
-    **Parameters**
+## setAll()
 
-    * **`keyPath`** *String* - The path to the key whose value we wish to set. This key need not already exist.
-    * **`value`** *Any* - The value to set the key at the chosen key path to. This must be a data type supported by JSON: an object, array, string, number, boolean, or `null`.
-    * **`options`** *Object* (optional)
-      * `prettify` *Boolean* (optional) - Prettify the JSON output. Defaults to `false`.
+**`settings.setAll(obj[, options])`**
 
-    ***
+Sets all settings. See also: [`set()`][method_set].
 
-    **Examples**
+***
 
-    Given:
-    ```json
-    {
-      "foo": {
-        "bar": "baz"
-      }
-    }
-    ```
+**Parameters**
 
-    Changing the value at the key path `"foo.bar"` from `"baz"` to `"qux"`.
-    ```js
-    settings.set('foo.bar', 'qux');
+* **`obj`** *Object* - The new settings object.
+* **`options`** *Object* (optional)
+  * `prettify` *Boolean* (optional) - Prettify the JSON output. Defaults to `false`.
 
-    settings.get('foo.bar');
-    // => "qux"
-    ```
+***
 
-    Setting the value at the key path `"new.key"`.
-    ```js
-    settings.set('new', 'hotness');
+**Examples**
 
-    settings.get('new');
-    // => "hotness"
-    ```
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
 
-    [Back to Top]
+Sets all settings.
+```js
+settings.setAll({ new: 'hotness' });
 
+settings.getAll();
+// => { "new": "hotness" }
+```
 
-* ## setAll()
+<hr/>
 
-    **`settings.setAll(obj[, options])`**
+[Back to Top]
 
-    Sets all settings. See also: [`set()`][method_set].
 
-    ***
+<br/>
+<br/>
 
-    **Parameters**
 
-    * **`obj`** *Object* - The new settings object.
-    * **`options`** *Object* (optional)
-      * `prettify` *Boolean* (optional) - Prettify the JSON output. Defaults to `false`.
+## delete()
 
-    ***
+**`settings.delete(keyPath[, options])`**
 
-    **Examples**
+Deletes the key and value at the given key path. See also: [`deleteAll()`][method_delete-all].
 
-    Given:
-    ```json
-    {
-      "foo": {
-        "bar": "baz"
-      }
-    }
-    ```
+***
 
-    Sets all settings.
-    ```js
-    settings.setAll({ new: 'hotness' });
+**Parameters**
 
-    settings.getAll();
-    // => { "new": "hotness" }
-    ```
+* **`keyPath`** *String*
+* **`options`** *Object* (optional)
+  * `prettify` *Boolean* (optional) - Prettify the JSON output. Defaults to `false`.
 
-    [Back to Top]
+***
 
+**Examples**
 
-* ## delete()
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
 
-    **`settings.delete(keyPath[, options])`**
+Deleting `"foo.bar"`.
+```js
+settings.delete('foo.bar');
 
-    Deletes the key and value at the given key path. See also: [`deleteAll()`][method_delete-all].
+settings.get('foo');
+// => {}
+```
 
-    ***
+<hr/>
 
-    **Parameters**
+[Back to Top]
 
-    * **`keyPath`** *String*
-    * **`options`** *Object* (optional)
-      * `prettify` *Boolean* (optional) - Prettify the JSON output. Defaults to `false`.
 
-    ***
+<br/>
+<br/>
 
-    **Examples**
 
-    Given:
-    ```json
-    {
-      "foo": {
-        "bar": "baz"
-      }
-    }
-    ```
+## deleteAll()
 
-    Deleting `"foo.bar"`.
-    ```js
-    settings.delete('foo.bar');
+**`settings.deleteAll([options])`**
 
-    settings.get('foo');
-    // => {}
-    ```
+Deletes all settings. See also: [`delete()`][method_delete].
 
-    [Back to Top]
+***
 
+**Parameters**
 
-* ## deleteAll()
+* **`options`** *Object* (optional)
+  * `prettify` *Boolean* (optional) - Prettify the JSON output. Defaults to `false`.
 
-    **`settings.deleteAll([options])`**
+***
 
-    Deletes all settings. See also: [`delete()`][method_delete].
+**Examples**
 
-    ***
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
 
-    **Parameters**
+Deletes all settings.
+```js
+settings.deleteAll();
 
-    * **`options`** *Object* (optional)
-      * `prettify` *Boolean* (optional) - Prettify the JSON output. Defaults to `false`.
+settings.getAll();
+// => {}
+```
 
-    ***
+<hr/>
 
-    **Examples**
+[Back to Top]
 
-    Given:
-    ```json
-    {
-      "foo": {
-        "bar": "baz"
-      }
-    }
-    ```
 
-    Deletes all settings.
-    ```js
-    settings.deleteAll();
+<br/>
+<br/>
 
-    settings.getAll();
-    // => {}
-    ```
 
-    [Back to Top]
+## watch()
 
+**`settings.watch(keyPath, handler):Observer`**
 
-* ## watch()
+Watches the given key path for changes and calls the given handler if the value changes. To unsubscribe from changes, call `dispose()` on the Observer instance that is returned.
 
-    **`settings.watch(keyPath, handler):Observer`**
+***
 
-    Watches the given key path for changes and calls the given handler if the value changes. To unsubscribe from changes, call `dispose()` on the Observer instance that is returned.
+**Parameters**
 
-    ***
+* **`keyPath`** *String* - The path to the key that we wish to watch for changes.
+* **`handler`** *Function* - The callback that will be invoked if the value at the chosen key path changes. The context of this callback is that of the observer instance. The handler passes the following as arguments:
+  * `newValue` *Any*
+  * `oldValue` *Any*
 
-    **Parameters**
+***
 
-    * **`keyPath`** *String* - The path to the key that we wish to watch for changes.
-    * **`handler`** *Function* - The callback that will be invoked if the value at the chosen key path changes. The context of this callback is that of the observer instance. The handler passes the following as arguments:
-      * `newValue` *Any*
-      * `oldValue` *Any*
+**Examples**
 
-    ***
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
 
-    **Examples**
+Watch the key path `"foo.bar"`.
+```js
+settings.watch('foo.bar', (newValue, oldValue) => {
+  console.log(newValue);
+  // => "qux"
+});
 
-    Given:
-    ```json
-    {
-      "foo": {
-        "bar": "baz"
-      }
-    }
-    ```
+settings.set('foo.bar', 'qux');
+```
 
-    Watch the key path `"foo.bar"`.
-    ```js
-    settings.watch('foo.bar', (newValue, oldValue) => {
-      console.log(newValue);
-      // => "qux"
-    });
+Dispose the key path watcher after it is created.
+```js
+const observer = settings.watch('foo', newValue => {
+  // body...
+});
 
-    settings.set('foo.bar', 'qux');
-    ```
+observer.dispose();
+```
 
-    Dispose the key path watcher after it is created.
-    ```js
-    const observer = settings.watch('foo', newValue => {
-      if (newValue === undefined) {
-        observer.dispose();
-      }
-    });
+Dispose the key path watcher once the key is deleted.
+```js
+settings.watch('foo', function handler(newValue) {
+  if (newValue === undefined) {
+    this.dispose();
+  }
+});
 
-    observer.dispose();
-    ```
+settings.delete('foo');
+```
 
-    Dispose the key path watcher once the key is deleted.
-    ```js
-    settings.watch('foo', function handler(newValue) {
-      if (newValue === undefined) {
-        this.dispose();
-      }
-    });
+<hr/>
 
-    settings.delete('foo');
-    ```
+[Back to Top]
 
-    [Back to Top]
 
+<br/>
+<br/>
 
-* ## file()
 
-    **`settings.file():string`**
+## file()
 
-    Returns the absolute path to where the settings file is or will be stored.
+**`settings.file():string`**
 
-    In general, the settings file is stored in your app's [user data directory](http://electron.atom.io/docs/api/app/#appgetpathname) in a file called `Settings`. If you wish, you may change the default directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method, but this is **not recommended**. Otherwise, the default user data directory for your system can be found below.
+Returns the absolute path to where the settings file is or will be stored.
 
-    * **MacOS**
+In general, the settings file is stored in your app's [user data directory](http://electron.atom.io/docs/api/app/#appgetpathname) in a file called `Settings`. If you wish, you may change the default directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method, but this is **not recommended**. Otherwise, the default user data directory for your system can be found below.
 
-        If you're running macOS, your app's default user data directory is `~/Library/Application\ Support/<Your App>`.
+* **MacOS**
 
-    * **Windows**
+    If you're running macOS, your app's default user data directory is `~/Library/Application\ Support/<Your App>`.
 
-        If you're running Windows, your app's default user data directory is `%APPDATA%/<Your App>`.
+* **Windows**
 
-    * **Linux**
+    If you're running Windows, your app's default user data directory is `%APPDATA%/<Your App>`.
 
-        If you're running Linux, your app's default user data directory is either `$XDG_CONFIG_HOME/<Your App>` or `~/.config/<Your App>`.
+* **Linux**
 
-    ***
+    If you're running Linux, your app's default user data directory is either `$XDG_CONFIG_HOME/<Your App>` or `~/.config/<Your App>`.
 
-    **Examples**
+***
 
-    Get the path to the settings file.
-    ```js
-    settings.file();
-    // => /Users/Nathan/Application\ Support/MyApp/Settings
-    ```
+**Examples**
 
-    [Back to Top]
+Get the path to the settings file.
+```js
+settings.file();
+// => /Users/Nathan/Application\ Support/MyApp/Settings
+```
+
+<hr/>
+
+[Back to Top]
+
+
+<br/>
+<br/>
 
 
 
@@ -408,7 +458,6 @@ Methods
 [Wiki Home]: ../wiki
 
 [Back to Top]: #methods
-[Nathan Buchar]: mailto:hello@nathanbuchar.com
 
 [method_has]: #has
 [method_get]: #get
