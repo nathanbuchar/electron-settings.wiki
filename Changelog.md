@@ -1,11 +1,12 @@
 [Electron Settings] » [Wiki Home] » **Changelog**
 
 ***
-	
-All notable changes to this project will be documented in this file.		
-This project adheres to [Semantic Versioning](http://semver.org/).		
 
-***
+Changelog
+=========
+
+All notable changes to this project will be documented in this file.		
+This project adheres to [Semantic Versioning](http://semver.org/).
 
 v3.0.8 - Mar. 30, 2017 (pre-release)
 ----------------------
