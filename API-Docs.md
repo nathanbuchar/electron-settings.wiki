@@ -409,8 +409,8 @@ Methods
 
 
 
-[Electron Settings]: ../../
-[Wiki Home]: ../
+[Electron Settings]: ../
+[Wiki Home]: ../wiki
 
 [Back to Top]: #methods
 [Nathan Buchar]: mailto:hello@nathanbuchar.com
