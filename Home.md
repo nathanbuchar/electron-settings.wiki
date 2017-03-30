@@ -18,7 +18,6 @@ The API docs can be found [here](./API-Documentation).
 
 A list of frequently asked questions can be found [here](./FAQs).
 
-<hr/>
 <br/>
 <br/>
 
