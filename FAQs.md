@@ -1,4 +1,4 @@
-[Electron Settings] » [Wiki Home] »**FAQs**
+[Electron Settings] » [Wiki Home] » **FAQs**
 
 
 ***
