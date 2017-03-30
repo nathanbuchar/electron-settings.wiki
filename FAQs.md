@@ -1,11 +1,10 @@
 [Electron Settings] » [Wiki Home] » **FAQs**
 
 
-***
+<hr/>
 
 
-FAQs
-====
+## Contents
 
 * [What is a "key path"?](#what-is-a-key-path)
 * [Where is the settings file saved?](#where-is-the-settings-file-saved)
@@ -163,4 +162,4 @@ You sure can!
 
 [Electron Settings]: ../
 [Wiki Home]: ../wiki
-[Back to Top]: #faqs
+[Back to Top]: #contents
