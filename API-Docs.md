@@ -1,4 +1,4 @@
-[Electron Settings] » **API**
+[Electron Settings] » [Wiki Home] » **API Docs**
 
 
 ***
@@ -409,7 +409,9 @@ Methods
 
 
 
-[Electron Settings]: ../../../
+[Electron Settings]: ../../
+[Wiki Home]: ../
+
 [Back to Top]: #methods
 [Nathan Buchar]: mailto:hello@nathanbuchar.com
 
