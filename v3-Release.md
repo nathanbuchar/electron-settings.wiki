@@ -1,4 +1,4 @@
-[Electron Settings] » [Wiki Home] » **v3.0.0**
+[Wiki Home] » **v3.0.0**
 
 <hr/>
 
@@ -312,5 +312,4 @@ Changed
 
 
 
-[Electron Settings]: ../
 [Wiki Home]: ../wiki
