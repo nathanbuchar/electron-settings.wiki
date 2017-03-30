@@ -1,6 +1,6 @@
 [Wiki Home] » **Changelog**
 
-***
+<hr/>
 
 Changelog
 =========
