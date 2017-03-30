@@ -1,15 +1,30 @@
-Welcome to the electron-settings wiki!
+[Electron Settings] » Wiki Home
 
-<br/>
+<hr/>
 
-Documentation
--------------
+### Welcome
+
+Hello and welcome to the electron-settings wiki! Here you will find API documentation, frequently asked questions, and other (hopefully) useful documentation.
+
+Find something incorrect or missing? [Shoot me an email](mailto:hello@nathanbuchar.com) or [create an issue](https://github.com/nathanbuchar/electron-settings/issues/new).
+
+<hr/>
+
+### Documentation
 
 The API docs can be found [here](./API-Documentation).
 
-<br/>
-
-FAQs
-----
+### FAQs
 
 A list of frequently asked questions can be found [here](./FAQs).
+
+<hr/>
+<br/>
+<br/>
+
+
+
+
+
+
+[Electron Settings]: ../
