@@ -399,11 +399,6 @@ Methods
 
     [Back to Top]
 
-***
-<small>Last updated **Mar. 29th, 2017** by [Nathan Buchar].</small>
-
-<small>**Having trouble?** [Get help on Gitter][external_gitter].</small>
-
 
 
 
@@ -424,5 +419,3 @@ Methods
 [method_delete-all]: #deleteall
 [method_watch]: #watch
 [method_file]: #file
-
-[external_gitter]: https://gitter.im/nathanbuchar/electron-settings
