@@ -1,4 +1,4 @@
-[Electron Settings] » [Wiki Home] » **Changelog**
+[Wiki Home] » **Changelog**
 
 ***
 
@@ -55,5 +55,4 @@ v3.0.0 - Mar. 28, 2017
 
 
 
-[Electron Settings]: ../
 [Wiki Home]: ../wiki
