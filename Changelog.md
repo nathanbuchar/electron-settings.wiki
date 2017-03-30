@@ -1,0 +1,48 @@
+Changelog		
+=========		
+All notable changes to this project will be documented in this file.		
+This project adheres to [Semantic Versioning](http://semver.org/).		
+
+***
+
+v3.0.8 - Mar. 30, 2017 (pre-release)
+----------------------
+* Updated Travis configuration. ([`3e34a62`](https://github.com/nathanbuchar/electron-settings/commit/3e34a627054e52bcbf431fcd7a23c11035bc1cdc))
+* Updated links in the README. ([`fc122cb`](https://github.com/nathanbuchar/electron-settings/commit/fc122cba44b1c47fd3050cfe6cf06510142cdf63))
+* Removed the docs directory and Changelog, as these have moved to the Wiki. ([`fc122cb`](https://github.com/nathanbuchar/electron-settings/commit/fc122cba44b1c47fd3050cfe6cf06510142cdf63))
+
+v3.0.7 - Mar. 30, 2017
+----------------------
+* Fixed a problem that caused an error when attempting to sign an app using electron-settings with an Apple Developer ID certificate. Fixes [#68](https://github.com/nathanbuchar/electron-settings/issues/68) ([`f360b1a`](https://github.com/nathanbuchar/electron-settings/commit/f360b1ae63e85eab2e6c2ceb230493a96be6f21d))
+
+v3.0.6 - Mar. 29, 2017
+----------------------
+* Added the `file()` method which returns the path to the where the settings file is or will be. ([`6239832`](https://github.com/nathanbuchar/electron-settings/commit/6239832c53f5796df7527e561065bcb8f426d437))
+
+v3.0.5 - Mar. 29, 2017
+----------------------
+* Added parameter type checking to all public methods with useful error messages. ([`bfa9f48`](https://github.com/nathanbuchar/electron-settings/commit/bfa9f48a59400963bab49d9b2febcf07ebafbe1a))
+* Added `opts` parameter to the `deleteAll()` method; Docs updated accordingly. ([`bfa9f48`](https://github.com/nathanbuchar/electron-settings/commit/bfa9f48a59400963bab49d9b2febcf07ebafbe1a))
+* Updated internal handling and delegation of settings to be more abstract. ([`bfa9f48`](https://github.com/nathanbuchar/electron-settings/commit/bfa9f48a59400963bab49d9b2febcf07ebafbe1a))
+
+v3.0.4 - Mar. 29, 2017
+----------------------
+* Remove `electron-prebuilt` as a dependency, as it has been deprecated in lieu of `electron`. ([`4c1df12`](https://github.com/nathanbuchar/electron-settings/commit/4c1df12a567192b4afe072f1178eea32a653e0c2))
+
+v3.0.3 - Mar. 29, 2017
+----------------------
+* Updated source code and tests to be compliant with all ESlint rules. ([`9cee966`](https://github.com/nathanbuchar/electron-settings/commit/9cee9667cce71a914d8d0b3e52227fc1c27cb4af), [`75aad3d`](https://github.com/nathanbuchar/electron-settings/commit/75aad3d9c61c15db9088542d8a20251d6e2f4e6b))
+* Removed Chai in lieu of Node's native `assert` module. ([`75aad3d`](https://github.com/nathanbuchar/electron-settings/commit/75aad3d9c61c15db9088542d8a20251d6e2f4e6b))
+
+v3.0.2 - Mar. 28, 2017
+----------------------
+* Updated README and extracted API docs and FAQs into their own files. This is to encourage users on npm to visit GitHub as well as simplify the README as a whole. ([`7df95ee`](https://github.com/nathanbuchar/electron-settings/commit/7df95ee830ae932cadf72878e7d701e2ceab13ff))
+
+v3.0.1 - Mar. 28, 2017
+----------------------		
+* Added support to dynamically choose the user data path before every read and write instead of caching it during instantiation. This is because it is possible to change this path programatically via `app.setPath('userData', destination)`. Fixes [#47](https://github.com/nathanbuchar/electron-settings/issues/47). ([`53115c7`](https://github.com/nathanbuchar/electron-settings/commit/53115c797e2caa882f79d52a00b597a9666bf8e2))
+* Added `CHANGELOG.md` starting from v3.0.0. ([`ba09ec7`](https://github.com/nathanbuchar/electron-settings/commit/ba09ec74a8a237f8c2840d5dc6ccc8aa5205458a))
+
+v3.0.0 - Mar. 28, 2017
+----------------------		
+* Initial v3 release.
