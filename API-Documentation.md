@@ -1,4 +1,4 @@
-[Electron Settings] » [Wiki Home] » **API Docs**
+[Electron Settings] » [Wiki Home] » **API Documentation**
 
 
 <hr/>
