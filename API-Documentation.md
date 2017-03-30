@@ -1,4 +1,4 @@
-[Electron Settings] » [Wiki Home] » **API Documentation**
+[Wiki Home] » **API Documentation**
 
 
 <hr/>
@@ -454,7 +454,6 @@ settings.file();
 
 
 
-[Electron Settings]: ../
 [Wiki Home]: ../wiki
 
 [Back to Top]: #methods
