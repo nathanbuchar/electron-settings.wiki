@@ -1,1 +1,1 @@
-Find something incorrect or missing? Shoot me an email or create an issue.
+Find something incorrect or missing? [Shoot me an email](mailto:hello@nathanbuchar.com) or [create an issue](https://github.com/nathanbuchar/electron-settings/issues/new).
