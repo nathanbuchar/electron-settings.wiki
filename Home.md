@@ -1,7 +1,3 @@
-[Electron Settings] » Wiki Home
-
-<hr/>
-
 ### Welcome
 
 Hello and welcome to the electron-settings wiki! Here you will find API documentation, frequently asked questions, and other (hopefully) useful documentation.
