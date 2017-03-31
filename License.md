@@ -34,6 +34,10 @@ The following is electron-settings' license in its entirety.
 Questions regarding licensing can be directed [here](mailto:hello@nathanbuchar.com?subject=Electron-settings%20Licensing).
 
 
+<br/>
+<br/>
+
+
 
 
 
