@@ -5,7 +5,7 @@
 
 
 Contents
-=======
+========
 
 * [`has()`][method_has]
 * [`get()`][method_get]
