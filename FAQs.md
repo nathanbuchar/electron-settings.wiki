@@ -1,8 +1,5 @@
-[Wiki Home] » **FAQs**
-
-
+<br/>
 <hr/>
-
 
 Contents
 ========
