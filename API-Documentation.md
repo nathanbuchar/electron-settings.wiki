@@ -8,10 +8,10 @@ Contents
 ========
 
 * [`has()`][method_has]
-* [`get()`][method_get]
-* [`getAll()`][method_get-all]
 * [`set()`][method_set]
 * [`setAll()`][method_set-all]
+* [`get()`][method_get]
+* [`getAll()`][method_get-all]
 * [`delete()`][method_delete]
 * [`deleteAll()`][method_delete-all]
 * [`watch()`][method_watch]
@@ -58,100 +58,6 @@ Checks if the settings contains the key path `"qux"`.
 ```js
 settings.has('qux');
 // => false
-```
-
-<hr/>
-
-[Back to Top]
-
-
-<br/>
-<br/>
-
-
-get()
------
-
-**`settings.get(keyPath[, defaultValue]):any`**
-
-Returns the value at the given key path, or sets the value at that key path to the default value, if provided, if the key does not exist. See also: [`getAll()`][method_get-all].
-
-***
-
-**Parameters**
-
-* **`keyPath`** *String*
-* **`defaultValue`** *Any* - The value to apply if the setting does not already exist.
-
-***
-
-**Examples**
-
-Given:
-```json
-{
-  "foo": {
-    "bar": "baz"
-  }
-}
-```
-
-Gets the value at `"foo"`.
-```js
-settings.get('foo');
-// => { "bar": "baz" }
-```
-
-Gets the value at `"foo.bar"`.
-```js
-settings.get('foo.bar');
-// => "baz"
-```
-
-Gets the value at `"qux"`.
-```js
-settings.get('qux');
-// => undefined
-```
-
-Gets the value at `"qux"`, with a default fallback.
-```js
-settings.get('qux', 'aqpw');
-// => "aqpw"
-```
-
-<hr/>
-
-[Back to Top]
-
-<br/>
-<br/>
-
-
-getAll()
---------
-
-**`settings.getAll():Object`**
-
-Returns all settings. See also: [`get()`][method_get].
-
-***
-
-**Examples**
-
-Given:
-```json
-{
-  "foo": {
-    "bar": "baz"
-  }
-}
-```
-
-Gets all settings.
-```js
-settings.getAll();
-// => { "foo": { "bar": "baz" } }
 ```
 
 <hr/>
@@ -251,6 +157,100 @@ settings.setAll({ new: 'hotness' });
 
 settings.getAll();
 // => { "new": "hotness" }
+```
+
+<hr/>
+
+[Back to Top]
+
+
+<br/>
+<br/>
+
+
+get()
+-----
+
+**`settings.get(keyPath[, defaultValue]):any`**
+
+Returns the value at the given key path, or sets the value at that key path to the default value, if provided, if the key does not exist. See also: [`getAll()`][method_get-all].
+
+***
+
+**Parameters**
+
+* **`keyPath`** *String*
+* **`defaultValue`** *Any* - The value to apply if the setting does not already exist.
+
+***
+
+**Examples**
+
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
+
+Gets the value at `"foo"`.
+```js
+settings.get('foo');
+// => { "bar": "baz" }
+```
+
+Gets the value at `"foo.bar"`.
+```js
+settings.get('foo.bar');
+// => "baz"
+```
+
+Gets the value at `"qux"`.
+```js
+settings.get('qux');
+// => undefined
+```
+
+Gets the value at `"qux"`, with a default fallback.
+```js
+settings.get('qux', 'aqpw');
+// => "aqpw"
+```
+
+<hr/>
+
+[Back to Top]
+
+<br/>
+<br/>
+
+
+getAll()
+--------
+
+**`settings.getAll():Object`**
+
+Returns all settings. See also: [`get()`][method_get].
+
+***
+
+**Examples**
+
+Given:
+```json
+{
+  "foo": {
+    "bar": "baz"
+  }
+}
+```
+
+Gets all settings.
+```js
+settings.getAll();
+// => { "foo": { "bar": "baz" } }
 ```
 
 <hr/>
@@ -468,9 +468,9 @@ settings.file();
 
 [method_has]: #has
 [method_get]: #get
-[method_get-all]: #getall
 [method_set]: #set
 [method_set-all]: #setall
+[method_get-all]: #getall
 [method_delete]: #delete
 [method_delete-all]: #deleteall
 [method_watch]: #watch
