@@ -43,7 +43,7 @@ Similarly with electron-settings, you are reading and writing to a JSON object, 
 ```js
 const settings = require('electron-settings');
 
-settings.set('foo', { bar: 'baz');
+settings.set('foo', { bar: 'baz' });
 
 settings.get('foo.bar');
 // => "baz"
