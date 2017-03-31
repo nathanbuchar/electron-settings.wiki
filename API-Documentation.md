@@ -420,7 +420,7 @@ file()
 
 Returns the absolute path to where the settings file is or will be stored.
 
-In general, the settings file is stored in your app's [user data directory](http://electron.atom.io/docs/api/app/#appgetpathname) in a file called `Settings`. If you wish, you may change the default directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method, but this is **not recommended**. Otherwise, the default user data directory for your system can be found below.
+In general, the settings file is stored in your app's [user data directory](http://electron.atom.io/docs/api/app/#appgetpathname) in a file called `Settings`. The default user data directory for your system can be found below.
 
 * **MacOS**
 
@@ -433,6 +433,10 @@ In general, the settings file is stored in your app's [user data directory](http
 * **Linux**
 
     If you're running Linux, your app's default user data directory is either `$XDG_CONFIG_HOME/<Your App>` or `~/.config/<Your App>`.
+
+<br/>
+
+If you wish, you may change the default directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method, but this is **not recommended**.
 
 ***
 
