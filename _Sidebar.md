@@ -1,4 +1,6 @@
-**Welcome!** Below you will find links to the API documentation, frequently asked questions, and other useful documentation.
+**Welcome!**
+
+Below you will find links to the API documentation, frequently asked questions, and other useful documentation.
 
 * [Home](./)
 * [[API Documentation|API Documentation]]
