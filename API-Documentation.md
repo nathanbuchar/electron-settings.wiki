@@ -22,7 +22,8 @@ Contents
 <br/>
 
 
-## has()
+has()
+-----
 
 **`settings.has(keyPath):boolean`**
 
@@ -68,7 +69,8 @@ settings.has('qux');
 <br/>
 
 
-## get()
+get()
+-----
 
 **`settings.get(keyPath[, defaultValue]):any`**
 
@@ -126,7 +128,8 @@ settings.get('qux', 'aqpw');
 <br/>
 
 
-## getAll()
+getAll()
+--------
 
 **`settings.getAll():Object`**
 
@@ -160,7 +163,8 @@ settings.getAll();
 <br/>
 
 
-## set()
+set()
+-----
 
 **`settings.set(keyPath, value[, options])`**
 
@@ -213,7 +217,8 @@ settings.get('new');
 <br/>
 
 
-## setAll()
+setAll()
+--------
 
 **`settings.setAll(obj[, options])`**
 
@@ -257,7 +262,8 @@ settings.getAll();
 <br/>
 
 
-## delete()
+delete()
+--------
 
 **`settings.delete(keyPath[, options])`**
 
@@ -301,7 +307,8 @@ settings.get('foo');
 <br/>
 
 
-## deleteAll()
+deleteAll()
+-----------
 
 **`settings.deleteAll([options])`**
 
@@ -344,7 +351,8 @@ settings.getAll();
 <br/>
 
 
-## watch()
+watch()
+-------
 
 **`settings.watch(keyPath, handler):Observer`**
 
@@ -411,7 +419,8 @@ settings.delete('foo');
 <br/>
 
 
-## file()
+file()
+------
 
 **`settings.file():string`**
 
