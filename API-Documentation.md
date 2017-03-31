@@ -1,4 +1,4 @@
-[[Wiki Home| ]] » **API Documentation**
+[Wiki Home] » **API Documentation**
 
 
 <hr/>
