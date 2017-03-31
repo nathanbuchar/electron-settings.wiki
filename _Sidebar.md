@@ -1,6 +1,4 @@
-**Welcome!**
-
-<hr/>
+**Welcome!** Below you will find links to the API documentation, frequently asked questions, and other (hopefully) useful documentation.
 
 * [Home](./)
 * [[API Documentation|API Documentation]]
