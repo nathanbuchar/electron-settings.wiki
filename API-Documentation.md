@@ -455,8 +455,7 @@ settings.file();
 
 
 [Wiki Home]: ../wiki
-
-[Back to Top]: #methods
+[Back to Top]: #contents
 
 [method_has]: #has
 [method_get]: #get
