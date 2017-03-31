@@ -1,11 +1,15 @@
 All notable changes to this project will be documented in this file.		
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+<br/>
+
 v3.0.8 - Mar. 30, 2017 (pre-release)
 ----------------------
+* Added comments to headers. ([`9e38d40`](https://github.com/nathanbuchar/electron-settings/commit/9e38d40b752748d4d0cd5dbc942f9be1e5654f9c))
 * Updated Travis configuration. ([`3e34a62`](https://github.com/nathanbuchar/electron-settings/commit/3e34a627054e52bcbf431fcd7a23c11035bc1cdc))
 * Updated links in the README. ([`fc122cb`](https://github.com/nathanbuchar/electron-settings/commit/fc122cba44b1c47fd3050cfe6cf06510142cdf63))
 * Removed the docs directory and Changelog, as these have moved to the Wiki. ([`fc122cb`](https://github.com/nathanbuchar/electron-settings/commit/fc122cba44b1c47fd3050cfe6cf06510142cdf63))
+* Removed `clone` as a dependency. ([`e8b74cc`](https://github.com/nathanbuchar/electron-settings/commit/e8b74cc1c06f48f8912c9ca6214ab20a48f9ac0b))
 
 v3.0.7 - Mar. 30, 2017
 ----------------------
