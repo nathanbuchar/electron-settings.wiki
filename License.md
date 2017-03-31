@@ -1,6 +1,3 @@
-License
-=======
-
 Electron-settings is licensed under the [ISC License](https://choosealicense.com/licenses/isc/). A permissive license lets people do anything with your code with proper attribution and without warranty. The ISC license is functionally equivalent to the BSD 2-Clause and MIT licenses, removing some language that is no longer necessary.
 
 The following is electron-settings' license in its entirety.
