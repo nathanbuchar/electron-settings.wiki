@@ -14,6 +14,10 @@ The API docs can be found [[here|API Documentation]].
 
 A list of frequently asked questions can be found [[here|FAQs]].
 
+### License
+
+The license for this project can be found [[here|License]].
+
 <br/>
 <br/>
 
