@@ -4,7 +4,7 @@
 <hr/>
 
 
-Methods
+Contents
 =======
 
 * [`has()`][method_has]
