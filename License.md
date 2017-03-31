@@ -1,9 +1,3 @@
-[Wiki Home] » **License**
-
-
-<hr/>
-
-
 License
 =======
 
