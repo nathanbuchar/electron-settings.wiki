@@ -1,7 +1,10 @@
+**Welcome!**
+
+<hr/>
+
 * [Home](./)
 * [[API Documentation|API Documentation]]
 * [[FAQs|FAQs]]
-* [[v3 Release|v3 Release]]
 * [[Changelog|Changelog]]
 * [[License|License]]
 
