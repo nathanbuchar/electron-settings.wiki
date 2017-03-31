@@ -1,9 +1,3 @@
-[Wiki Home] » **API Documentation**
-
-
-<hr/>
-
-
 Contents
 ========
 
