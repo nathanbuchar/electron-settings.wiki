@@ -1,1 +1,1 @@
-<small>**Having trouble?** [Get help on Gitter](https://gitter.im/nathanbuchar/electron-settings).</small>
+**Having trouble?** [Get help on Gitter](https://gitter.im/nathanbuchar/electron-settings).
