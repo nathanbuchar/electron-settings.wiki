@@ -12,11 +12,11 @@ Find something incorrect or missing? [Shoot me an email](mailto:hello@nathanbuch
 
 ### Documentation
 
-The API docs can be found [here](./API-Documentation).
+The API docs can be found [[here|API Documentation]].
 
 ### FAQs
 
-A list of frequently asked questions can be found [here](./FAQs).
+A list of frequently asked questions can be found [[here|FAQs]].
 
 <br/>
 <br/>
