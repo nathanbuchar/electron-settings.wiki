@@ -29,6 +29,8 @@ The following is electron-settings' license in its entirety.
 >ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 >OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
+Questions regarding licensing can be directed [here](mailto:hello@nathanbuchar.com?subject=Electron-settings%20Licensing).
+
 
 
 
