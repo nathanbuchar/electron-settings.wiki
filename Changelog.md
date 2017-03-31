@@ -3,7 +3,15 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 <br/>
 
-v3.0.8 - Mar. 30, 2017 (pre-release)
+v3.0.10 - Mar. 31, 2017
+----------------------
+* Updated README.
+
+v3.0.9 - Mar. 31, 2017
+----------------------
+* Updated README.
+
+v3.0.8 - Mar. 30, 2017
 ----------------------
 * Added comments to headers. ([`9e38d40`](https://github.com/nathanbuchar/electron-settings/commit/9e38d40b752748d4d0cd5dbc942f9be1e5654f9c))
 * Updated Travis configuration. ([`3e34a62`](https://github.com/nathanbuchar/electron-settings/commit/3e34a627054e52bcbf431fcd7a23c11035bc1cdc))
