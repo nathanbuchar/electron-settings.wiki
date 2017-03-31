@@ -2,8 +2,6 @@
 
 <hr/>
 
-Electron-settings v3 was just released! Here's what you need to know.
-
 
 Contents
 ========
