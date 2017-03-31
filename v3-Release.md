@@ -6,6 +6,7 @@ Contents
     * [Bye Bye, Async](#bye-bye-async)
     * [Atomic Saving](#atomic-saving)
     * [Default Settings](#default-settings)
+    * [Events](#events)
 * [Changes to Methods](#changes-to-methods)
     * [Deleted](#deleted)
     * [Added](#added)
@@ -52,6 +53,10 @@ Global Changes
 * ### Default Settings
 
     Electron-settings is about giving you the tools you need to do what you need to do. Methods like `defaults()`, `applyDefaults()`, and `resetToDefaults()` added unnecessary weight and I believe should ultimately be handled by the end user.
+
+* ### Events
+
+    Electron-settings no longer publicly broadcasts any events, like `"write"` or `"error"`. 
 
 
 <br/>
