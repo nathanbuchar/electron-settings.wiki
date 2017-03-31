@@ -467,9 +467,9 @@ settings.file();
 [Back to Top]: #contents
 
 [method_has]: #has
-[method_get]: #get
 [method_set]: #set
 [method_set-all]: #setall
+[method_get]: #get
 [method_get-all]: #getall
 [method_delete]: #delete
 [method_delete-all]: #deleteall
