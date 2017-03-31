@@ -1,12 +1,7 @@
-[Wiki Home] » **v3.0.0**
-
-<hr/>
-
-
 Contents
 ========
 
-* [Goal](#goal)
+* [Purpose](#purpose)
 * [Global Changes](#global-changes)
     * [Bye Bye, Async](#bye-bye-async)
     * [Atomic Saving](#atomic-saving)
@@ -21,10 +16,10 @@ Contents
 <br/>
 
 
-Goal
-====
+Purpose
+=======
 
-The goal of electron-settings v3 was to strip away a lot of the weight that made this project a headache at times, and return it back to its core: **a simple settings manager that reads and writes settings to the disk.** 🙌 
+The purpose of electron-settings v3 was to strip away a lot of the weight that made this project a headache at times, and return it back to its core: **a simple settings manager that reads and writes settings to the disk.** 🙌 
 
 I have kept in the key features that I love about electron-settings, and what I believe sets it apart from the competition. Namely the ability to read and write properties using "key paths", as was implemented by Atom's own internal configuration manager. This approach is much more dynamic and extensible, and not nearly as limiting as LocalStorage.
 
@@ -73,13 +68,13 @@ Deleted
     
     This method has been removed and replaced by [`has()`](#has).
 
-* ### ~~`getSync()`~~
-    
-    This method has been removed and replaced by [`get()`](#get).
-
 * ### ~~`setSync()`~~
     
     This method has been removed and replaced by [`set()`](#set).
+
+* ### ~~`getSync()`~~
+    
+    This method has been removed and replaced by [`get()`](#get).
 
 * ### ~~`deleteSync()`~~
    
@@ -116,18 +111,6 @@ Deleted
 Added
 -----
 
-* ### `getAll()`
-    
-    `settings.getAll():Object`
-
-    This returns the entire settings object. Previously, this was done by calling [`get()`](#get) without a first parameter.
-    
-    **Example**
-    
-    ```js
-    const obj = settings.getAll();
-    ```
-
 * ### `setAll()`
     
     `settings.setAll(obj[, options])`
@@ -138,6 +121,18 @@ Added
     
     ```js
     settings.setAll({foo: 'bar'});
+    ```
+
+* ### `getAll()`
+    
+    `settings.getAll():Object`
+
+    This returns the entire settings object. Previously, this was done by calling [`get()`](#get) without a first parameter.
+    
+    **Example**
+    
+    ```js
+    const obj = settings.getAll();
     ```
 
 * ### `deleteAll()`
@@ -215,6 +210,34 @@ Changed
     console.log(exists);
     ```
 
+* ### `set()`
+
+    **What's changed?**
+
+    * No longer returns a Promise.   
+    * No longer asynchronous.
+    * A key path must be passed in as the first parameter. Previously omitting the key path would return the entire settings object. This functionality has been replaced with `setAll()`.
+    
+    ***
+    
+    **Previously**
+
+    `settings.set(keyPath, value[, options]):Promise`
+    
+    ```js
+    settings.set('foo', 'bar').then(() => {
+        // body...
+    });
+    ```
+
+    **Now**
+    
+    `settings.set(keyPath, value[, options]):void`
+    
+    ```js
+    settings.set('foo', 'bar');
+    ```
+
 * ### `get()`
 
     **What's changed?**
@@ -243,34 +266,6 @@ Changed
     const value = settings.get('foo');
 
     console.log(value);
-    ```
-
-* ### `set()`
-
-    **What's changed?**
-
-    * No longer returns a Promise.   
-    * No longer asynchronous.
-    * A key path must be passed in as the first parameter. Previously omitting the key path would return the entire settings object. This functionality has been replaced with `setAll()`.
-    
-    ***
-    
-    **Previously**
-
-    `settings.set(keyPath, value[, options]):Promise`
-    
-    ```js
-    settings.set('foo', 'bar').then(() => {
-        // body...
-    });
-    ```
-
-    **Now**
-    
-    `settings.set(keyPath, value[, options]):void`
-    
-    ```js
-    settings.set('foo', 'bar');
     ```
 
 * ### `delete()`
