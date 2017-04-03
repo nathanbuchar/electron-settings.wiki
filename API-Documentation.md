@@ -436,7 +436,7 @@ In general, the settings file is stored in your app's [user data directory](http
 
 <br/>
 
-If you wish, you may change the default user data directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method, but this is **not recommended** and it must be changed before the `ready` event of the `app` module is emitted.
+If you wish, you may change your app's default user data directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method before the `ready` event of the `app` module is emitted, but this is **not recommended**, as it will likely cause unintended consequences.
 
 ***
 
