@@ -100,7 +100,7 @@ settings.get('foo.bar');
 // => "qux"
 ```
 
-Setting the value at the key path `"new.key"`.
+Setting the value at the key path `"new.hotness"`.
 ```js
 settings.set('new', 'hotness');
 
