@@ -3,7 +3,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 <br/>
 
-v3.0.12 - Apr. 3, 2017 (pre-release)
+v3.0.12 - Apr. 3, 2017
 ----------------------
 * Updates `set()`, `setAll()`, `delete()`, and `deleteAll()` so that return `this`, thus making them chainable. ([`9cb8aea`](https://github.com/nathanbuchar/electron-settings/commit/9cb8aea76413c6f9b47e47d60dbc2d472f3a3f97), [`f2ee50e`](https://github.com/nathanbuchar/electron-settings/commit/f2ee50ef65a30d6caa230ec88c35eab4cb464637))
 * Updates License years.
