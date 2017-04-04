@@ -3,6 +3,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 <br/>
 
+v3.0.13 - Apr. 4, 2017
+----------------------
+* Removes `deep-equal` dependency. ([`207c867`](https://github.com/nathanbuchar/electron-settings/commit/207c8670d2b80eee4f4be9a0dd9109d1ee1e3684))
+
 v3.0.12 - Apr. 3, 2017
 ----------------------
 * Updates `set()`, `setAll()`, `delete()`, and `deleteAll()` so that they return `this`, thus making them chainable. ([`9cb8aea`](https://github.com/nathanbuchar/electron-settings/commit/9cb8aea76413c6f9b47e47d60dbc2d472f3a3f97), [`f2ee50e`](https://github.com/nathanbuchar/electron-settings/commit/f2ee50ef65a30d6caa230ec88c35eab4cb464637))
