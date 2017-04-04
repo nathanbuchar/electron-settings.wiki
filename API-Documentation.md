@@ -106,7 +106,8 @@ settings.set('nice', 'aqpw');
 
 settings.get('nice');
 // => "hotness"
-```aqpw
+```
+
 <hr/>
 
 [Back to Top]
