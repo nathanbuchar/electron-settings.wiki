@@ -207,10 +207,10 @@ settings.get('qux');
 // => undefined
 ```
 
-Gets the value at `"qux"`, with a default fallback.
+Gets the value at `"aqpw"`, with a default fallback.
 ```js
-settings.get('qux', 'aqpw');
-// => "aqpw"
+settings.get('aqpw', 'nice');
+// => "nice"
 ```
 
 <hr/>
