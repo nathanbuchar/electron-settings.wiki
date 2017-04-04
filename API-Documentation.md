@@ -92,7 +92,7 @@ Given:
 }
 ```
 
-Changing the value at the key path `"foo.bar"` from `"baz"` to `"qux"`.
+Changes the value at the key path `"foo.bar"` from `"baz"` to `"qux"`.
 ```js
 settings.set('foo.bar', 'qux');
 
@@ -100,14 +100,13 @@ settings.get('foo.bar');
 // => "qux"
 ```
 
-Setting the value at the key path `"new.hotness"`.
+Sets the value at the key path `"nice"`.
 ```js
-settings.set('new', 'hotness');
+settings.set('nice', 'aqpw');
 
-settings.get('new');
+settings.get('nice');
 // => "hotness"
-```
-
+```aqpw
 <hr/>
 
 [Back to Top]
@@ -284,7 +283,7 @@ Given:
 }
 ```
 
-Deleting `"foo.bar"`.
+Deletes `"foo.bar"`.
 ```js
 settings.delete('foo.bar');
 
