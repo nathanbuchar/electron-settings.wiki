@@ -66,9 +66,9 @@ settings.has('qux');
 set()
 -----
 
-**`settings.set(keyPath, value[, options])`**
+**`settings.set(keyPath, value[, options]):Settings`**
 
-Sets the value at the given key path. See also: [`setAll()`][method_set-all].
+Sets the value at the given key path. Chainable. See also: [`setAll()`][method_set-all].
 
 ***
 
@@ -120,9 +120,9 @@ settings.get('new');
 setAll()
 --------
 
-**`settings.setAll(obj[, options])`**
+**`settings.setAll(obj[, options]):Settings`**
 
-Sets all settings. See also: [`set()`][method_set].
+Sets all settings. Chainable. See also: [`set()`][method_set].
 
 ***
 
@@ -259,9 +259,9 @@ settings.getAll();
 delete()
 --------
 
-**`settings.delete(keyPath[, options])`**
+**`settings.delete(keyPath[, options]):Settings`**
 
-Deletes the key and value at the given key path. See also: [`deleteAll()`][method_delete-all].
+Deletes the key and value at the given key path. Chainable. See also: [`deleteAll()`][method_delete-all].
 
 ***
 
@@ -304,9 +304,9 @@ settings.get('foo');
 deleteAll()
 -----------
 
-**`settings.deleteAll([options])`**
+**`settings.deleteAll([options]):Settings`**
 
-Deletes all settings. See also: [`delete()`][method_delete].
+Deletes all settings. Chainable. See also: [`delete()`][method_delete].
 
 ***
 
