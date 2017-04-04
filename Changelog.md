@@ -3,6 +3,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 <br/>
 
+v3.0.12 - Apr. 3, 2017 (pre-release)
+----------------------
+* Updates `set()`, `setAll()`, `delete()`, and `deleteAll()` so that return `this`, thus making them chainable. ([`9cb8aea`](https://github.com/nathanbuchar/electron-settings/commit/9cb8aea76413c6f9b47e47d60dbc2d472f3a3f97), [`f2ee50e`](https://github.com/nathanbuchar/electron-settings/commit/f2ee50ef65a30d6caa230ec88c35eab4cb464637))
+* Updates License years.
+* Removes the `fs-extra` dependency and replaces it with `jsonfile`, since `fs-extra` was only being used as a middleman and adding unnecessary weight. ([`87279cd`](https://github.com/nathanbuchar/electron-settings/commit/87279cd65a5cebd8b1ed9ef3fb14dc4848569c81))
+
 v3.0.11 - Apr. 3, 2017
 ----------------------
 * Adds an additional test to ensure that the watcher handler is called even when the file is modified by an external source. ([`28ac8d5`](https://github.com/nathanbuchar/electron-settings/commit/28ac8d5ca7c7593f782909c3249eee959b8bcac5))
