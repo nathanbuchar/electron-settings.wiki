@@ -88,20 +88,14 @@ If you wish, you may change your app's default user data directory by calling El
 
 ### What data types may be stored?
 
-You may set a key path to any of the following data types supported by JSON:
+You may set a key path to any of the following data types/structures supported by [JSON](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON):
 
 * `Object`
 * `Array`
-* `string`
-* `number`
-* `boolean`
-* `null`
-
-The following data types are **not** supported:
-
-* `RegExp`
-* `Date`
-* `Function`
+* `Boolean`
+* `Null`
+* `Number`
+* `String`
 
 <hr/>
 
