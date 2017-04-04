@@ -6,7 +6,7 @@ The following is electron-settings' license in its entirety.
 
 >ISC License
 >
->Copyright (c) 2017, Nathan Buchar
+>Copyright (c) 2016-2017, Nathan Buchar
 >
 >Permission to use, copy, modify, and/or distribute this software for any
 >purpose with or without fee is hereby granted, provided that the above
@@ -22,7 +22,7 @@ The following is electron-settings' license in its entirety.
 
 <br/>
 
-Questions regarding licensing can be directed [here](mailto:hello@nathanbuchar.com?subject=Electron-settings%20Licensing).
+Last updated April 3, 2017. Questions regarding licensing can be directed [here](mailto:hello@nathanbuchar.com?subject=Electron-settings%20Licensing).
 
 
 <br/>
