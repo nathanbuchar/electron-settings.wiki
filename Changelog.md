@@ -3,6 +3,10 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 <br/>
 
+v3.0.14 - Apr. 4, 2017
+----------------------
+* Updates the README.
+
 v3.0.13 - Apr. 4, 2017
 ----------------------
 * Removes `deep-equal` dependency. ([`207c867`](https://github.com/nathanbuchar/electron-settings/commit/207c8670d2b80eee4f4be9a0dd9109d1ee1e3684))
