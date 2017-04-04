@@ -108,7 +108,31 @@ You may set a key path to any of the following data types/structures supported b
 
 ### Do I need to wait for `app.on('ready')`?
 
-No, but it's generally best practice to wait to run your application logic once the app is ready.
+Absolutely! electron-settings reads and writes to your app's user data folder (See: [Where is the settings file saved?](#where-is-the-settings-file-saved)). This path can be changed, but only before the `ready` event of the `app` module is emitted. Once electron-settings is initialized, this path is cached for the lifetime of the module, so in order to ensure that it is correct, it is recommended to `require` electron-settings within `app.on('ready')`.
+
+I recommend this pattern:
+
+```js
+// index.js
+
+const { app } = require('electron');
+
+app.on('ready', () => {
+  require('./main');
+});
+```
+
+```js
+// main.js
+
+const settings = require('electron-settings');
+
+settings.set('foo', 'bar');
+
+...
+```
+
+This ensures that all of your application logic is loaded once the app is ready.
 
 <hr/>
 
