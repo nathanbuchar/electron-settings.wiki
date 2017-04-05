@@ -4,9 +4,9 @@ Contents
 * [What is a "key path"?](#what-is-a-key-path)
 * [Where is the settings file saved?](#where-is-the-settings-file-saved)
     * [Can I change this?](#can-i-change-this)
+* [Can I use electron-settings in both the main and renderer processes?](#can-i-use-electron-settings-in-both-the-main-and-renderer-processes)
 * [What data types may be stored?](#what-data-types-may-be-stored)
 * [Do I need to wait for `app.on('ready')`?](#do-i-need-to-wait-for-apponready)
-* [Can I use electron-settings in both the main and renderer processes?](#can-i-use-electron-settings-in-both-the-main-and-renderer-processes)
 
 
 <hr/>
@@ -86,6 +86,37 @@ If you wish, you may change your app's default user data directory by calling El
 <br/>
 
 
+### Can I use electron-settings in both the main and renderer processes?
+
+**Cautiously.** Electron by it's nature spawns two parallel processes: the main and renderer processes. These two processes possess their own unique instances of each module—including electron-settings—meaning that it's absolutely possible for the main and renderer electron-settings instances to access the settings file at the same time and collide, resulting in malformed data and/or errors.
+
+There are a couple of solutions to mitigate this situation:
+
+1. Only use electron-settings in one process, or use it very sparingly in one or the other. This lowers the chance of collision, but it is not fool proof.
+
+2. When requiring electron-settings in the renderer process, use `remote.require()`. This imports the electron-settings instance from the main process, ensuring that two unique electron-settings instances don't exist simultaneously.
+
+    ```js
+    // main.js
+
+    const settings = require('electron-settings');
+    ```
+
+    ```js
+    // renderer.js
+
+    const settings = require('electron').remote.require('electron-settings');
+    ```
+
+<hr/>
+
+[Back to Top]
+
+
+<br/>
+<br/>
+
+
 ### What data types may be stored?
 
 You may set a key path to any of the following data types/structures supported by [JSON](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON):
@@ -133,37 +164,6 @@ settings.set('foo', 'bar');
 ```
 
 This ensures that all of your application logic is loaded once the app is ready.
-
-<hr/>
-
-[Back to Top]
-
-
-<br/>
-<br/>
-
-
-### Can I use electron-settings in both the main and renderer processes?
-
-**Cautiously.** Electron by it's nature spawns two parallel processes: the main and renderer processes. These two processes possess their own unique instances of each module—including electron-settings—meaning that it's absolutely possible for the main and renderer electron-settings instances to access the settings file at the same time and collide, resulting in malformed data and/or errors.
-
-There are a couple of solutions to mitigate this situation:
-
-1. Only use electron-settings in one process, or use it very sparingly in one or the other. This lowers the chance of collision, but it is not fool proof.
-
-2. When requiring electron-settings in the renderer process, use `remote.require()`. This imports the electron-settings instance from the main process, ensuring that two unique electron-settings instances don't exist simultaneously.
-
-    ```js
-    // main.js
-
-    const settings = require('electron-settings');
-    ```
-
-    ```js
-    // renderer.js
-
-    const settings = require('electron').remote.require('electron-settings');
-    ```
 
 <hr/>
 
