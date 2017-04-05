@@ -149,7 +149,7 @@ This ensures that all of your application logic is loaded once the app is ready.
 
 There are a couple of solutions to mitigate this situation:
 
-1. Only using electron-settings in one process, or is it very sparingly in one or the other. This lowers the chance of collision, but it is not fool proof.
+1. Only use electron-settings in one process, or use it very sparingly in one or the other. This lowers the chance of collision, but it is not fool proof.
 
 2. When requiring electron-settings in the renderer process, use `remote.require()`. This imports the electron-settings instance from the main process, ensuring that two unique electron-settings instances don't exist simultaneously.
 
