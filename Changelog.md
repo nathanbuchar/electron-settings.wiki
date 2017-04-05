@@ -5,21 +5,21 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 v3.0.14 - Apr. 4, 2017
 ----------------------
-* Updates the README.
+* Updated the README.
 
 v3.0.13 - Apr. 4, 2017
 ----------------------
-* Removes `deep-equal` dependency. ([`207c867`](https://github.com/nathanbuchar/electron-settings/commit/207c8670d2b80eee4f4be9a0dd9109d1ee1e3684))
+* Removed `deep-equal` dependency. ([`207c867`](https://github.com/nathanbuchar/electron-settings/commit/207c8670d2b80eee4f4be9a0dd9109d1ee1e3684))
 
 v3.0.12 - Apr. 3, 2017
 ----------------------
-* Updates `set()`, `setAll()`, `delete()`, and `deleteAll()` so that they return `this`, thus making them chainable. ([`9cb8aea`](https://github.com/nathanbuchar/electron-settings/commit/9cb8aea76413c6f9b47e47d60dbc2d472f3a3f97), [`f2ee50e`](https://github.com/nathanbuchar/electron-settings/commit/f2ee50ef65a30d6caa230ec88c35eab4cb464637))
-* Updates License years.
-* Removes the `fs-extra` dependency and replaces it with `jsonfile`, since `fs-extra` was only being used as a middleman and adding unnecessary weight. ([`87279cd`](https://github.com/nathanbuchar/electron-settings/commit/87279cd65a5cebd8b1ed9ef3fb14dc4848569c81))
+* Updated `set()`, `setAll()`, `delete()`, and `deleteAll()` so that they return `this`, thus making them chainable. ([`9cb8aea`](https://github.com/nathanbuchar/electron-settings/commit/9cb8aea76413c6f9b47e47d60dbc2d472f3a3f97), [`f2ee50e`](https://github.com/nathanbuchar/electron-settings/commit/f2ee50ef65a30d6caa230ec88c35eab4cb464637))
+* Updated License years.
+* Removed the `fs-extra` dependency and replaces it with `jsonfile`, since `fs-extra` was only being used as a middleman and adding unnecessary weight. ([`87279cd`](https://github.com/nathanbuchar/electron-settings/commit/87279cd65a5cebd8b1ed9ef3fb14dc4848569c81))
 
 v3.0.11 - Apr. 3, 2017
 ----------------------
-* Adds an additional test to ensure that the watcher handler is called even when the file is modified by an external source. ([`28ac8d5`](https://github.com/nathanbuchar/electron-settings/commit/28ac8d5ca7c7593f782909c3249eee959b8bcac5))
+* Added an additional test to ensure that the watcher handler is called even when the file is modified by an external source. ([`28ac8d5`](https://github.com/nathanbuchar/electron-settings/commit/28ac8d5ca7c7593f782909c3249eee959b8bcac5))
 * Fixed an issue that prevented `watch()` from working if a `set` or `delete` was not performed prior to creating a key path observer. Fixes [#75](https://github.com/nathanbuchar/electron-settings/issues/75). ([`d6e5ebd`](https://github.com/nathanbuchar/electron-settings/commit/d6e5ebd72ea4a5602ec52d1d3a1dc039d9126062))
 * Updated argument checks to refer to the parameter index (`"first"` or `"second"`, e.g.) instead of the name of the param (`"key path"`, e.g.). ([`084adbb`](https://github.com/nathanbuchar/electron-settings/commit/084adbbf4245708bef4794b152b78e074837d52e))
 
