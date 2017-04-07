@@ -88,13 +88,13 @@ If you wish, you may change your app's default user data directory by calling El
 
 ### Can I use electron-settings in both the main and renderer processes?
 
-**Cautiously.** Electron by it's nature spawns two parallel processes: the main and renderer processes. These two processes possess their own unique instances of each module—including electron-settings—meaning that it's absolutely possible for the main and renderer electron-settings instances to access the settings file at the same time and collide, resulting in malformed data and/or errors.
+**Cautiously.** Electron runs in multiple different processes: one main process, and a renderer process for each browser window. The memory and resources for each process are isolated from each other, meaning they possess their own unique instances of each module—including electron-settings. Because of this, it's possible for the any of the electron-settings instances to access the settings file at the same time and collide, resulting in malformed data and/or errors.
 
 There are a couple of solutions to mitigate this situation:
 
-1. Only use electron-settings in one process, or use it very sparingly in one or the other. This lowers the chance of collision, but it is not fool proof.
+1. Only use electron-settings in the main process, or use it very sparingly in any of the renderer processes. This lowers the chance of collision, but it is not fool proof.
 
-2. When requiring electron-settings in the renderer process, use `remote.require()`. This imports the electron-settings instance from the main process, ensuring that two unique electron-settings instances don't exist simultaneously.
+2. When requiring electron-settings in the renderer process, use `remote.require()`. This imports the electron-settings instance from the main process, ensuring that more than one unique electron-settings instances don't exist simultaneously.
 
     ```js
     // main.js
@@ -107,6 +107,8 @@ There are a couple of solutions to mitigate this situation:
 
     const settings = require('electron').remote.require('electron-settings');
     ```
+
+You can read more about Electron processes [here](https://medium.com/@ccnokes/deep-dive-into-electrons-main-and-renderer-processes-7a9599d5c9e2).
 
 <hr/>
 
