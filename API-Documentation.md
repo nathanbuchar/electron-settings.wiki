@@ -1,7 +1,7 @@
 ### Table of Contents
 
 * [Electron Settings]
-  * [`Settings`][class_settings]
+  * [Class: `Settings`][class_settings]
     * [`settings.has()`][method_has]
     * [`settings.set()`][method_set]
     * [`setAll()`][method_set-all]
@@ -11,7 +11,7 @@
     * [`deleteAll()`][method_delete-all]
     * [`watch()`][method_watch]
     * [`file()`][method_file]
-  * [`Observer`][class_observer]
+  * [Class: `Observer`][class_observer]
     * [`dispose()`][method_dispose]
 
 
@@ -25,8 +25,8 @@ Electron Settings
 <br/>
 <br/>
 
-Settings
---------
+Class: Settings
+---------------
 
 <br/>
 
@@ -462,8 +462,8 @@ settings.file();
 <br/>
 
 
-Observer
---------
+Class: Observer
+---------------
 
 <br/>
 
