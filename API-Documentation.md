@@ -1,23 +1,36 @@
-Contents
-========
+### Table of Contents
 
-* [`has()`][method_has]
-* [`set()`][method_set]
-* [`setAll()`][method_set-all]
-* [`get()`][method_get]
-* [`getAll()`][method_get-all]
-* [`delete()`][method_delete]
-* [`deleteAll()`][method_delete-all]
-* [`watch()`][method_watch]
-* [`file()`][method_file]
+* [Electron Settings]
+  * [`Settings`][class_settings]
+    * [`settings.has()`][method_has]
+    * [`settings.set()`][method_set]
+    * [`setAll()`][method_set-all]
+    * [`get()`][method_get]
+    * [`getAll()`][method_get-all]
+    * [`delete()`][method_delete]
+    * [`deleteAll()`][method_delete-all]
+    * [`watch()`][method_watch]
+    * [`file()`][method_file]
+  * [`Observer`][class_observer]
+    * [`dispose()`][method_dispose]
+
 
 
 <hr/>
 <br/>
 
+Electron Settings
+=================
 
-has()
------
+<br/>
+<br/>
+
+Settings
+--------
+
+<br/>
+
+### has()
 
 **`settings.has(keyPath):boolean`**
 
@@ -63,12 +76,11 @@ settings.has('qux');
 <br/>
 
 
-set()
------
+### set()
 
 **`settings.set(keyPath, value[, options]):Settings`**
 
-Sets the value at the given key path. Chainable. See also: [`setAll()`][method_set-all].
+Sets the value at the given key path and returns the [Settings][class_settings] instance. Chainable. See also: [`setAll()`][method_set-all].
 
 ***
 
@@ -117,12 +129,11 @@ settings.get('nice');
 <br/>
 
 
-setAll()
---------
+### setAll()
 
 **`settings.setAll(obj[, options]):Settings`**
 
-Sets all settings. Chainable. See also: [`set()`][method_set].
+Sets all settings and returns the [Settings][class_settings] instance. Chainable. See also: [`set()`][method_set].
 
 ***
 
@@ -162,8 +173,7 @@ settings.getAll();
 <br/>
 
 
-get()
------
+### get()
 
 **`settings.get(keyPath[, defaultValue]):any`**
 
@@ -221,8 +231,7 @@ settings.get('aqpw', 'nice');
 <br/>
 
 
-getAll()
---------
+### getAll()
 
 **`settings.getAll():Object`**
 
@@ -256,12 +265,11 @@ settings.getAll();
 <br/>
 
 
-delete()
---------
+### delete()
 
 **`settings.delete(keyPath[, options]):Settings`**
 
-Deletes the key and value at the given key path. Chainable. See also: [`deleteAll()`][method_delete-all].
+Deletes the key and value at the given key path and returns the [Settings][class_settings] instance. Chainable. See also: [`deleteAll()`][method_delete-all].
 
 ***
 
@@ -301,12 +309,11 @@ settings.get('foo');
 <br/>
 
 
-deleteAll()
------------
+### deleteAll()
 
 **`settings.deleteAll([options]):Settings`**
 
-Deletes all settings. Chainable. See also: [`delete()`][method_delete].
+Deletes all settings and returns the [Settings][class_settings] instance. Chainable. See also: [`delete()`][method_delete].
 
 ***
 
@@ -345,12 +352,11 @@ settings.getAll();
 <br/>
 
 
-watch()
--------
+### watch()
 
 **`settings.watch(keyPath, handler):Observer`**
 
-Watches the given key path for changes and calls the given handler if the value changes. To unsubscribe from changes, call `dispose()` on the Observer instance that is returned.
+Returns an [Observer][class_observer] instance which watches the given key path for changes and calls the given handler if the value changes. To unsubscribe from changes, call [`observer.dispose()`][method_dispose].
 
 ***
 
@@ -413,8 +419,7 @@ settings.delete('foo');
 <br/>
 
 
-file()
-------
+### file()
 
 **`settings.file():string`**
 
@@ -457,19 +462,71 @@ settings.file();
 <br/>
 
 
+Observer
+--------
+
+<br/>
+
+### dispose()
+
+**`observer.dispose():void`**
+
+Disposes of this Observer instance. Has no return value.
+
+***
+
+**Examples**
+
+Spawns a new key path Observer, then disposes of it once the value has changed.
+```js
+settings.watch('foo', function handler(newValue) {
+  // Do something...
+  this.dispose();
+});
+```
+
+Spawns a new key path Observer, then disposes of it after ten seconds.
+```js
+const observer = settings.watch('foo', newValue => {
+  // Do something...
+});
+
+setTimeout(() => {
+  observer.dipose();
+}, 1000 * 10)
+```
+
+<hr/>
+
+[Back to Top]
+
+
+<br/>
+<br/>
+
+
+
+
+
+
 
 
 
 
 [Wiki Home]: ../wiki
 [Back to Top]: #contents
+[Electron Settings]: #electron-settings
 
+[class_observer]: #class-observer
+[class_settings]: #class-settings
+
+[method_delete]: #delete
+[method_delete-all]: #deleteall
+[method_dispose]: #dispose
+[method_file]: #file
+[method_get]: #get
+[method_get-all]: #getall
 [method_has]: #has
 [method_set]: #set
 [method_set-all]: #setall
-[method_get]: #get
-[method_get-all]: #getall
-[method_delete]: #delete
-[method_delete-all]: #deleteall
 [method_watch]: #watch
-[method_file]: #file
