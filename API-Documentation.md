@@ -10,9 +10,9 @@
     * [`delete()`][method_delete]
     * [`deleteAll()`][method_delete-all]
     * [`watch()`][method_watch]
-    * [`file()`][method_file]
     * [`setPath()`][method_set-path]
     * [`clearPath()`][method_clear-path]
+    * [`file()`][method_file]
   * [Class: `Observer`][class_observer]
     * [`dispose()`][method_dispose]
 
