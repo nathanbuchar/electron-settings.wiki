@@ -427,6 +427,8 @@ settings.delete('foo');
 
 Sets a custom settings file path. By default, the settings file is stored in your app's [user data directory](http://electron.atom.io/docs/api/app/#appgetpathname) in a file called `Settings`, but this method allows you to change this.
 
+**Note:** This method should be used cautiously, as it may have unintended consequences. In general, this method should only be used for debug purposes, and _not_ in production apps.
+
 ***
 
 **Parameters**
@@ -458,7 +460,7 @@ settings.file();
 
 **`settings.clearPath():Settings`**
 
-Clears the custom settings file path, if it exists. See [`setPath`][method_set-path].
+Clears the custom settings file path, if it exists. See [`setPath()`][method_set-path].
 
 ***
 
@@ -503,7 +505,7 @@ In general, the settings file is stored in your app's [user data directory](http
 
 <br/>
 
-If you wish, you may change your app's default user data directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method before the `ready` event of the `app` module is emitted, but this is **not recommended**, as it will likely cause unintended consequences.
+If you wish, you may change your app's default user data directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method before the `ready` event of the `app` module is emitted, but this is **not recommended**, as it will likely cause unintended consequences. You may also change the location of the settings file path by using [`setPath()`][method_set-path].
 
 ***
 
