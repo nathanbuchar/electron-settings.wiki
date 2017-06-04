@@ -73,7 +73,7 @@ In general, the settings file is stored in your app's [user data directory](http
 
 #### Can I change this?
 
-As of electron-settings v3.1.0 (rel. Jun. 4, 2017), you may change this using the [`setPath()`](https://github.com/nathanbuchar/electron-settings/wiki/API-Documentation#setpath) method.
+As of electron-settings v3.1.0 (rel. Jun. 4, 2017), you may change this using the [`setPath()`](https://github.com/nathanbuchar/electron-settings/wiki/API-Documentation#setpath) method. Just note: This method should be used cautiously, as it may have unintended consequences. In general, this method should only be used for debug purposes, and _not_ in production apps.
 
 Alternatively, you may change your app's default user data directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method before the `ready` event of the `app` module is emitted, but this is **not recommended**, as it will likely cause unintended consequences.
 
