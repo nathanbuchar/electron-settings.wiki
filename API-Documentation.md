@@ -2,8 +2,8 @@
 
 * [Electron Settings]
   * [Class: `Settings`][class_settings]
-    * [`settings.has()`][method_has]
-    * [`settings.set()`][method_set]
+    * [`has()`][method_has]
+    * [`set()`][method_set]
     * [`setAll()`][method_set-all]
     * [`get()`][method_get]
     * [`getAll()`][method_get-all]
@@ -11,6 +11,8 @@
     * [`deleteAll()`][method_delete-all]
     * [`watch()`][method_watch]
     * [`file()`][method_file]
+    * [`setPath()`][method_set-path]
+    * [`clearPath()`][method_clear-path]
   * [Class: `Observer`][class_observer]
     * [`dispose()`][method_dispose]
 
@@ -419,6 +421,66 @@ settings.delete('foo');
 <br/>
 
 
+### setPath()
+
+**`settings.setPath(filePath):Settings`**
+
+Sets a custom settings file path. By default, the settings file is stored in your app's [user data directory](http://electron.atom.io/docs/api/app/#appgetpathname) in a file called `Settings`, but this method allows you to change this.
+
+***
+
+**Parameters**
+
+* **`filePath`** *String* - An absolute path to the settings file where the user data will be saved.
+
+***
+
+**Examples**
+
+Get the path to the settings file.
+```js
+settings.setPath('/Users/Nathan/Sites/tmp/custom.json');
+
+settings.file();
+// => /Users/Nathan/Sites/tmp/custom.json
+```
+
+<hr/>
+
+[Back to Top]
+
+
+<br/>
+<br/>
+
+
+### clearPath()
+
+**`settings.clearPath():Settings`**
+
+Clears the custom settings file path, if it exists. See [`setPath`][method_set-path].
+
+***
+
+**Examples**
+
+Get the path to the settings file.
+```js
+settings.clearPath();
+
+settings.file();
+// => /Users/Nathan/Application\ Support/MyApp/Settings
+```
+
+<hr/>
+
+[Back to Top]
+
+
+<br/>
+<br/>
+
+
 ### file()
 
 **`settings.file():string`**
@@ -520,6 +582,7 @@ setTimeout(() => {
 [class_observer]: #class-observer
 [class_settings]: #class-settings
 
+[method_clear-path]: #clearpath
 [method_delete]: #delete
 [method_delete-all]: #deleteall
 [method_dispose]: #dispose
@@ -529,4 +592,5 @@ setTimeout(() => {
 [method_has]: #has
 [method_set]: #set
 [method_set-all]: #setall
+[method_set-path]: #setpath
 [method_watch]: #watch
