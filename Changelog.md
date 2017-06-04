@@ -9,7 +9,7 @@ v3.1.1 - Jun. 4, 2017
 
 v3.1.0 - Jun. 4, 2017
 ---------------------
-* Adds `setPath()` and `clearPath()` methods. ([`2e7df11`](https://github.com/nathanbuchar/electron-settings/commit/2e7df11669294894be29da1dbafca3efbe375216))
+* Adds `setPath()` and `clearPath()` methods. Fixes [#84](https://github.com/nathanbuchar/electron-settings/issues/84). ([`2e7df11`](https://github.com/nathanbuchar/electron-settings/commit/2e7df11669294894be29da1dbafca3efbe375216))
 * Adds `.git` extension to git URL in `package.json`. ([`206bae0`](https://github.com/nathanbuchar/electron-settings/commit/206bae0855ff519bd6cad165ae16adb5f6cc0769))
 * Adds `package-lock.json` file for npm@v5. ([`85a634b`](https://github.com/nathanbuchar/electron-settings/commit/85a634b9383b01163618e03c2b37458e6105b96e))
 * Updates dependencies. ([`b6ae6ae`](https://github.com/nathanbuchar/electron-settings/commit/b6ae6ae01b0c373c641417512510be26d64ab8ad))
