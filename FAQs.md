@@ -1,5 +1,4 @@
-Contents
-========
+### Table of Contents
 
 * [What is a "key path"?](#what-is-a-key-path)
 * [Where is the settings file saved?](#where-is-the-settings-file-saved)
@@ -181,4 +180,4 @@ This ensures that all of your application logic is loaded once the app is ready.
 
 
 [Wiki Home]: ../wiki
-[Back to Top]: #contents
+[Back to Top]: #table-of-contents
