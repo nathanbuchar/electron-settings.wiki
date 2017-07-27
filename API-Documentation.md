@@ -578,7 +578,7 @@ setTimeout(() => {
 
 
 [Wiki Home]: ../wiki
-[Back to Top]: #contents
+[Back to Top]: #table-of-contents
 [Electron Settings]: #electron-settings
 
 [class_observer]: #class-observer
