@@ -471,7 +471,7 @@ Get the path to the settings file.
 settings.clearPath();
 
 settings.file();
-// => /Users/Nathan/Application\ Support/MyApp/Settings
+// => /Users/Nathan/Library/Application\ Support/MyApp/Settings
 ```
 
 <hr/>
