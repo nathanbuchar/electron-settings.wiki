@@ -556,7 +556,7 @@ const observer = settings.watch('foo', newValue => {
 });
 
 setTimeout(() => {
-  observer.dipose();
+  observer.dispose();
 }, 1000 * 10)
 ```
 
