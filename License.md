@@ -22,7 +22,7 @@ The following is electron-settings' license in its entirety.
 
 <br/>
 
-Last updated April 3, 2017. Questions regarding licensing can be directed [here](mailto:hello@nathanbuchar.com?subject=Electron-settings%20Licensing).
+Last updated January 5, 2018. Questions regarding licensing can be directed [here](mailto:hello@nathanbuchar.com?subject=Electron-settings%20Licensing).
 
 
 <br/>
