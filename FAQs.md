@@ -133,6 +133,7 @@ const settings = require('electron-settings');
 app.whenReady().then(async () => {
   const obj = await settings.get();
 });
+```
 
 <hr/>
 
