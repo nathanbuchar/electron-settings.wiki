@@ -4,6 +4,7 @@
 * [[API docs (v3)|API-Documentation]]
 * [Changelog](../blob/master/CHANGELOG.md)
 * [License](../blob/master/LICENSE)
+* [Gitter](https://gitter.im/nathanbuchar/electron-settings)
 
 ---
 
