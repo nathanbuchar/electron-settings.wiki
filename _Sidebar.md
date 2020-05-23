@@ -1,7 +1,6 @@
-**API docs:**
+[[API docs (v4)|API-Documentation-(v4)]]
 
-* [[v3 (2017)|API Documentation]]
-* [[v4 (2020)|API-Documentation-(v4)]]
+Older: [[v3|API Documentation]]
 
 <hr/>
 
