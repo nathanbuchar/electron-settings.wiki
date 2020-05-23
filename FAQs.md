@@ -1,9 +1,9 @@
 ### Table of Contents
 
-* [What is a "key path"?](#what-is-a-key-path)
+* [What can I use as a "path"?](#what-can-i-use-as-a-path)
 * [Where is the settings file saved?](#where-is-the-settings-file-saved)
     * [Can I change this?](#can-i-change-this)
-* [Can I use electron-settings in both the main and renderer processes?](#can-i-use-electron-settings-in-both-the-main-and-renderer-processes)
+* [Can I use Electron Settings in both the main and renderer processes?](#can-i-use-electron-settings-in-both-the-main-and-renderer-processes)
 * [What data types may be stored?](#what-data-types-may-be-stored)
 * [Do I need to wait for `app.on('ready')`?](#do-i-need-to-wait-for-apponready)
 
@@ -12,37 +12,37 @@
 <br/>
 
 
-### What is a "key path"?
+### What can I use as a "path"?
 
-A key path is the string equivalent of [dot notation](http://www.dev-archive.net/articles/js-dot-notation/) in JavaScript. For example, if you have the following object, …
+When reading or writing settings, the "path" is simply the location of the property to get or set. For the most part, paths are the string equivalent of [dot notation](http://www.dev-archive.net/articles/js-dot-notation/) in JavaScript, but a path may also be an array of strings, or even contain array syntax, such as `[0]`. This works because Electron Settings uses [`lodash.get()`](https://lodash.com/docs/4.17.15#get) behind the scenes. Take a look at the following examples.
 
-```js
-const obj = {
-  foo: {
-    bar: 'baz'
+Given:
+
+```json
+{
+  "color": {
+    "name": "cerulean",
+    "code": {
+      "rgb": [0, 179, 230],
+      "hex": "#003BE6"
+    }
   }
-};
+}
 ```
 
-… you can access the value of the key `"bar"` in regular JavaScript by traversing the tree using object dot notation, like so:
+```ts
+await settings.get('color.name');
+// => "cerulean"
 
-```js
-console.log(obj.foo.bar);
-// => "baz"
+const n = 'name';
+await settings.get(['color', n]);
+// => "cerulean"
+
+await settings.get('color.code.rgb[1]');
+// => 179
 ```
 
-Similarly with electron-settings, you are reading and writing to a JSON object, and a key path is just a string that points to a specific key within that object—essentially using object dot notation in string form.
-
-```js
-const settings = require('electron-settings');
-
-settings.set('foo', { bar: 'baz' });
-
-settings.get('foo.bar');
-// => "baz"
-```
-
-With this functionality, you do not just have to set top-level keys like you would with LocalStorage, you can deeply nest properties like you would with any other object in JavaScript.
+With this level of versatility, you do not just have to set top-level keys like you would have to with LocalStorage, you can deeply nest properties like any other object in JavaScript.
 
 <hr/>
 
@@ -72,7 +72,7 @@ In general, the settings file is stored in your app's [user data directory](http
 
 #### Can I change this?
 
-As of electron-settings v3.1.0 (rel. Jun. 4, 2017), you may change this using the [`setPath()`](https://github.com/nathanbuchar/electron-settings/wiki/API-Documentation#setpath) method. Just note: This method should be used cautiously, as it may have unintended consequences. In general, this method should only be used for debug purposes, and _not_ in production apps.
+If you wish, you may change the name or location of the settings file using [`configure()`](https://github.com/nathanbuchar/electron-settings/wiki/API-Documentation-%28v4%29#configure). Just note: This should be done cautiously, as it may have unintended consequences. In general, the path to the settings file should only be used for debug purposes, and _not_ in production apps.
 
 Alternatively, you may change your app's default user data directory by calling Electron's [`app.setPath()`](https://electron.atom.io/docs/api/app/#appsetpathname-path) method before the `ready` event of the `app` module is emitted, but this is **not recommended**, as it will likely cause unintended consequences.
 
@@ -85,27 +85,9 @@ Alternatively, you may change your app's default user data directory by calling 
 <br/>
 
 
-### Can I use electron-settings in both the main and renderer processes?
+### Can I use Electron Settings in both the main and renderer processes?
 
-**Cautiously.** Electron runs in multiple different processes: one main process, and a renderer process for each browser window. The memory and resources for each process are isolated from each other, meaning they possess their own unique instances of each module—including electron-settings. Because of this, it's possible for the any of the electron-settings instances to access the settings file at the same time and collide, resulting in malformed data and/or errors.
-
-There are a couple of solutions to mitigate this situation:
-
-1. Only use electron-settings in the main process, or use it very sparingly in any of the renderer processes. This lowers the chance of collision, but it is not fool proof.
-
-2. When requiring electron-settings in the renderer process, use `remote.require()`. This imports the electron-settings instance from the main process, ensuring that more than one unique electron-settings instances don't exist simultaneously.
-
-    ```js
-    // main.js
-
-    const settings = require('electron-settings');
-    ```
-
-    ```js
-    // renderer.js
-
-    const settings = require('electron').remote.require('electron-settings');
-    ```
+**Cautiously.** Electron runs in multiple different processes: one main process, and a renderer process for each browser window. The memory and resources for each process are isolated from each other, meaning they possess their own unique instances of each module—including Electron Settings. Because of this, it's possible for the any of the Electron Settings instances to access the settings file at the same time and collide, resulting in malformed data and/or errors.
 
 You can read more about Electron processes [here](https://medium.com/@ccnokes/deep-dive-into-electrons-main-and-renderer-processes-7a9599d5c9e2).
 
@@ -124,10 +106,10 @@ You may set a key path to any of the following data types/structures supported b
 
 * `Object`
 * `Array`
-* `Boolean`
-* `Null`
-* `Number`
-* `String`
+* `boolean`
+* `null`
+* `number`
+* `string`
 
 <hr/>
 
@@ -140,7 +122,7 @@ You may set a key path to any of the following data types/structures supported b
 
 ### Do I need to wait for `app.on('ready')`?
 
-Absolutely! electron-settings reads and writes to your app's user data folder (See: [Where is the settings file saved?](#where-is-the-settings-file-saved)). This path can be changed, but only before the `ready` event of the `app` module is emitted. Once electron-settings is initialized, this path is cached for the lifetime of the module, so in order to ensure that it is correct, it is recommended to `require` electron-settings within `app.on('ready')`.
+Absolutely! Electron Settings reads and writes to your app's user data folder (See: [Where is the settings file saved?](#where-is-the-settings-file-saved)). This path can be changed, but only before the `ready` event of the `app` module is emitted. Once Electron Settings is initialized, this path is cached for the lifetime of the module, so in order to ensure that it is correct, it is recommended to `require` Electron Settings within `app.on('ready')`.
 
 I recommend this pattern:
 
@@ -159,9 +141,9 @@ app.on('ready', () => {
 
 const settings = require('electron-settings');
 
-settings.set('foo', 'bar');
+await settings.set('foo', 'bar');
 
-...
+// ...
 ```
 
 This ensures that all of your application logic is loaded once the app is ready.
