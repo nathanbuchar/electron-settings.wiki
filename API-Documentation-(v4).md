@@ -83,8 +83,6 @@ Sets the configuration for Electron Settings. Use this to modify the settings fi
 
 ###### Example
 
-Get the path to the settings file.
-
 ```ts
 settings.configure({
   fileName: 'my-cool-settings.json',
