@@ -122,31 +122,17 @@ You may set a key path to any of the following data types/structures supported b
 
 ### Do I need to wait for `app.whenReady()`?
 
-Absolutely! Electron Settings reads and writes to your app's user data folder (See: [Where is the settings file saved?](#where-is-the-settings-file-saved)). This path can be changed, but only before the `ready` event of the `app` module is emitted. Once Electron Settings is initialized, this path is cached for the lifetime of the module, so in order to ensure that it is correct, it is recommended to `require` Electron Settings within `app.on('ready')`.
+Absolutely! Electron Settings reads and writes to your app's user data folder (See: [Where is the settings file saved?](#where-is-the-settings-file-saved)), and it's possible for this path to change before the app is ready. By waiting for `app.whenReady()` to resolve, we can be certain that the settings are being saved where we'd expect them to be.
 
-I recommend this pattern:
+Example:
 
 ```js
-// index.js
-
 const { app } = require('electron');
-
-app.whenReady().then(() => {
-  require('./main');
-});
-```
-
-```js
-// main.js
-
 const settings = require('electron-settings');
 
-await settings.set('foo', 'bar');
-
-// ...
-```
-
-This ensures that all of your application logic is loaded once the app is ready.
+app.whenReady().then(async () => {
+  const obj = await settings.get();
+});
 
 <hr/>
 
