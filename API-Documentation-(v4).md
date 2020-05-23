@@ -225,7 +225,7 @@ Given:
   
   ```ts
   const h = 'hue';
-  const exists = await settings.get(['color', h]);
+  const value = await settings.get(['color', h]);
   // => undefined
   ```
 
@@ -279,7 +279,7 @@ Given:
   
   ```ts
   const h = 'hue';
-  const exists = settings.hasSync(['color', h]);
+  const value = settings.hasSync(['color', h]);
   // => undefined
   ```
 
