@@ -6,9 +6,10 @@ Find something incorrect or missing? [Shoot me an email](mailto:hello@nathanbuch
 
 <hr/>
 
-### Documentation
+### API Docs
 
-The API docs can be found [[here|API Documentation]].
+* [[v3 (2017)|API Documentation]]
+* [[v4 (2020)|API-Documentation-(v4)]]
 
 <br/>
 <br/>
