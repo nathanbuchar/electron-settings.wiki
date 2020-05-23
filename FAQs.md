@@ -5,7 +5,7 @@
     * [Can I change this?](#can-i-change-this)
 * [Can I use Electron Settings in both the main and renderer processes?](#can-i-use-electron-settings-in-both-the-main-and-renderer-processes)
 * [What data types may be stored?](#what-data-types-may-be-stored)
-* [Do I need to wait for `app.on('ready')`?](#do-i-need-to-wait-for-apponready)
+* [Do I need to wait for `app.whenReady()`?](#do-i-need-to-wait-for-appwhenready)
 
 
 <hr/>
@@ -120,7 +120,7 @@ You may set a key path to any of the following data types/structures supported b
 <br/>
 
 
-### Do I need to wait for `app.on('ready')`?
+### Do I need to wait for `app.whenReady()`?
 
 Absolutely! Electron Settings reads and writes to your app's user data folder (See: [Where is the settings file saved?](#where-is-the-settings-file-saved)). This path can be changed, but only before the `ready` event of the `app` module is emitted. Once Electron Settings is initialized, this path is cached for the lifetime of the module, so in order to ensure that it is correct, it is recommended to `require` Electron Settings within `app.on('ready')`.
 
@@ -131,7 +131,7 @@ I recommend this pattern:
 
 const { app } = require('electron');
 
-app.on('ready', () => {
+app.whenReady().then(() => {
   require('./main');
 });
 ```
