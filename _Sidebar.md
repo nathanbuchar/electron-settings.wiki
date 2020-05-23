@@ -1,5 +1,6 @@
 **Common links**
 
+* [[FAQs|FAQs]]
 * [[API docs (v4)|API-Documentation-(v4)]]
 * [[API docs (v3)|API-Documentation]]
 * [Changelog](../blob/master/CHANGELOG.md)
