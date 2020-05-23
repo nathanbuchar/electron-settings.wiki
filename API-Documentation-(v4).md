@@ -463,7 +463,7 @@ Given:
   await settings.unset('color.code.rgba[1]');
 
   await settings.get('color.code.rgb');
-  // => [0, undefined, 230]
+  // => [0, null, 230]
   ```
 
 * Unset all settings.
@@ -513,7 +513,7 @@ Given:
   settings.unsetSync('color.code.rgba[1]');
 
   settings.getSync('color.code.rgb');
-  // => [0, undefined, 230]
+  // => [0, null, 230]
   ```
 
 * Unset all settings.
