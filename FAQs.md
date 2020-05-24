@@ -111,7 +111,7 @@ You may set a key path to any of the following data types/structures supported b
 * `number`
 * `string`
 
-Note that this does mean that `Date` types are _not_ supported. Either simply store a numeric unix timestamp (`Date.now()`), or convert dates back into `Date` types using `new Date()`. Example:
+Note that this does mean that `Date` types are _not_ supported. Either simply store a numeric unix timestamp using `Date.now()`, or convert dates back into `Date` types using `new Date()`. Example:
 
 ```ts
 await settings.set('user.lastLogin', new Date());
